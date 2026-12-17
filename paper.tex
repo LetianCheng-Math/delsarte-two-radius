@@ -37,64 +37,66 @@ pdfauthor={Letian Cheng},pdfsubject={Spherical means and ray uniqueness for norm
 {\fontsize{20}{24}\selectfont\bfseries\color{ink}Removing the exceptional ratios in\\
 Delsarte's two-radius theorem\par}
 \vspace{6pt}
-{\large Letian Cheng}\qquad{\small\color{muted}17 December 2026}
+{\large Letian Cheng}\qquad{\small\color{muted}17 December 2026\quad$\cdot$\quad Version 2}
 \end{center}
 \begin{quotation}\small\noindent
-\textbf{Abstract.} In every Euclidean dimension $d\ge4$ we show that if a continuous
-function agrees at every centre with its spherical averages at two distinct positive
-radii, it is harmonic. The conclusion for solid-ball averages follows in every
-dimension $d\ge2$. The proof gives a stronger statement for the normalized Bessel
-function of order $d/2-1$. On each open ray its modulus can return to one at most
-once, and increases strictly thereafter. The main estimates use a positive integral
-on a parabola and a first-order differential equation for an error term.
+\textbf{Abstract.} In every dimension $d\ge2$, a continuous function on $\R^d$
+that agrees at every centre with its spherical averages at two distinct positive
+radii is harmonic. We exclude all exceptional ratios by proving a stronger
+property of the normalized Bessel function of order $d/2-1$. On each open ray
+its modulus has positive outward derivative wherever it is at least one.
+In dimensions four and higher we combine a positive integral on a parabola
+with a differential equation for the error in a first-order approximation.
+We give separate short arguments in dimensions two and three.
 \end{quotation}
 
 \sect{1}{The two-radius problem}
 \noindent
-Let $M_r f(x)$ be the average of $f(x+r\omega)$ over $\omega\in\sph^{d-1}$, with
-surface measure of total mass one. Delsarte's 1958 theorem [D1] and the work of
+Write $M_r f(x)=\int_{\sph^{d-1}}f(x+r\omega)\,d\sigma(\omega)$ for normalized
+surface measure $\sigma$. Delsarte's 1958 theorem [D1] and the work of
 Delsarte and Lions [DL] left possible exceptional ratios of the radii.
 Delsarte discusses the existence of such pairs in [D2, Part III, \S4].
-We consider the whole space throughout, with no growth assumption on $f$.
 
 \lead{Theorem 1.}
-Let $d\ge4$ be an integer, $f\in C(\R^d)$ and $a,b>0$ with $a\ne b$.
-If $M_a f=M_b f=f$, then $f$ is harmonic.
+Let $d\ge2$ be an integer and let $a,b>0$ be distinct. If $f\in C(\R^d)$
+satisfies $M_a f=M_b f=f$, then $f$ is harmonic. More generally, if
+\[
+ M_a f=\eta f,\qquad M_b f=\theta f,\qquad |\eta|=|\theta|\ge1,
+\]
+then $f=0$ unless $\eta=\theta=1$. No growth assumption is required.
 
 \noindent
-Write $m=d/2$ and define the entire functions
+Put $m=d/2$ and define the entire functions
 \[
- U_m(w)=\sum_{k=0}^\infty\frac{(-w/4)^k}{k!\,(m)_k},\qquad
+ U_m(w)=\sum_{\ell=0}^\infty\frac{(-w/4)^\ell}{\ell!\,(m)_\ell},\qquad
  j_{m-1}(z)=U_m(z^2)=2^{m-1}\Gamma(m)z^{1-m}J_{m-1}(z),
 \]
-where $(m)_k$ is the rising factorial. For $m\ge2$ with $2m$ an integer we prove
-the following statement. In the proof we abbreviate $U_m$ to $U$.
+where $(m)_\ell$ is the rising factorial. We abbreviate $U_m$ to $U$.
 
 \lead{Theorem 2.}
-On each open ray from zero, $|U(w)|=1$ holds at most once. If it holds, the
-outward radial derivative of $|U|$ is positive there and at every subsequent point.
+For every integer $d\ge2$, the outward radial derivative of $|U(w)|$
+is positive wherever $w\ne0$ and $|U(w)|\ge1$. Each level $M\ge1$ is
+therefore attained by $|U|$ at most once on each open ray from zero.
+The same conclusions hold for $|j_{m-1}|$.
 
 \noindent
-Consequently $j_{m-1}(a\zeta)=j_{m-1}(b\zeta)=1$ has no solution $\zeta\ne0$.
-This is precisely the sufficient spectral condition of Delsarte [D2, Part III,
-\S\S3--4, (18)] for smooth functions. For continuous $f$, convolve with a compactly
-supported smooth approximate identity. Both averaging equations persist by Fubini's
-theorem. The smooth convolutions are harmonic, and so is their locally uniform
-limit. This proves Theorem 1 from Theorem 2.
+In particular, $j_{m-1}(a\zeta)=j_{m-1}(b\zeta)=1$ is impossible for
+$\zeta\ne0$. This is the condition in [D2, Part III, \S\S3--4, (18)].
+We give the reduction for general multipliers in \S7. The same conclusions
+hold for solid-ball means by projection from dimension $d+2$.
 
-\lead{Scope.}
-For $d=3$ the spherical assertion is due to Delsarte [D2]. For $d=2$ the required
-one-point uniqueness for $J_0$ is the subject of the recent preprint [GHY].
-These results together give the spherical assertion for every $d\ge2$.
-Our proof for $d\ge4$ and the ball result in \S6 are independent of the
-planar preprint.
+\lead{Prior work.}
+Delsarte [D2] treated the ordinary mean identities in dimension three.
+Guo, Hu and Yin [GHY] recently proved uniqueness for $J_0(z)=1$ on each
+open ray, settling the planar case. The arguments below use neither
+low-dimensional conclusion as an input. Section 6 uses a two-term integral
+representation in the plane to estimate the derivative on $|J_0|\ge1$.
 
-\lead{Idea of the proof.}
-We study points where the modulus is at least as large as at every earlier
-point on the ray. A spherical integral excludes such points on one side of
-a parabola. On a second parabola the same integral gives a boundary
-estimate for a differential equation. Propagating that estimate to the
-point under consideration determines the sign of the radial derivative.
+\lead{Strategy.}
+In dimensions $d\ge4$ we work at points of maximum modulus along
+an initial segment of a ray. A spherical integral excludes such points
+on one side of a parabola. On a second parabola the integral provides
+a boundary estimate that a differential equation propagates along the ray.
 
 \newpage
 \sect{2}{Two regions in the squared spectral variable}
@@ -107,23 +109,23 @@ Since $U(0)=1$, a record has modulus at least one. We prove
 \[
  \rr\frac{2wU'(w)}{U(w)}>0\qquad\text{at every record.} \tag{1}
 \]
-This suffices. If two distinct points of an open ray have modulus one, a maximum
-on the segment from zero to the second point is attained at an interior record
-with zero radial derivative. This contradicts (1). The unique return, if any,
-is a record by the same maximum argument. Its derivative is positive, so any
-later failure of strict increase would give another interior maximum. Equivalently,
-every subsequent point must itself be a record, hence has positive derivative.
+Indeed if $|U(w)|\ge1$ and $w$ is not a record, the maximum exceeds both
+endpoint values and is attained at an interior record with zero derivative.
+Thus (1) gives positivity everywhere on $|U|\ge1$ away from zero. Two
+occurrences of any such level on a ray would give an interior maximum
+between them, since the derivative at the first is positive. The map
+$z\mapsto z^2$ preserves the outward orientation of rays.
 
 \lead{The product near zero.}
 Let $\xi_{\alpha,k}$ denote the positive zeros of $J_\alpha$ in increasing order.
-We use the classical product [N] and the elementary estimate proved in \S6,
+We use the classical product [N] and the elementary estimate proved in \S8,
 \[
  U(w)=\prod_{k\ge1}\left(1-\frac{w}{\xi_{m-1,k}^2}\right),\qquad
  \xi_{\alpha,1}>\alpha+\tfrac52
  \quad(2\alpha\in\Z,\ \alpha\ge\tfrac12). \tag{2}
 \]
-If $\rr w\le0$, each factor increases strictly in modulus along the ray, with
-positive radial derivative. We may thus take $X=\rr w>0$ and $Y=\ii w\ge0$ by
+If $\rr w\le0$, every factor has positive radial derivative of its modulus,
+so the sum of the logarithmic derivatives gives (1). We may thus take $X=\rr w>0$ and $Y=\ii w\ge0$ by
 conjugation. Suppose $|w|\le\xi_{m-1,1}^2$. Write $p=X/|w|$ and
 $t_k=|w|/\xi_{m-1,k}^2$. If $p\ge1/2$, every factor has modulus at most one
 and the tail factors have modulus strictly less than one. There is no record.
@@ -137,7 +139,8 @@ $\rr(2wU'/U)=\sum_k t_k g'(t_k)>\log |U(w)|^2\ge0$
 at a record. Both series converge locally away from the zeros by (2).
 
 \lead{A parabolic bound.}
-For $c\ge0$ and $t>0$, normalized surface measure on $\sph^{2m-1}$ gives
+For the rest of \S\S2--5 assume $m\ge2$. For $c\ge0$ and $t>0$,
+normalized surface measure on $\sph^{2m-1}$ gives
 \[
  U(t^2+2ict)=\int_{\sph^{2m-1}}\exp\{i(t+ic)\omega_1+ic\omega_2\}\,d\sigma(\omega).
 \]
@@ -150,7 +153,7 @@ analytic continuation. Conditioning on $\omega_1=v$ gives
  {\sqrt{\pi}\,\Gamma(m-1/2)}\,j_{m-3/2}\big(c\sqrt{1-v^2}\big). \tag{3}
 \]
 The mass is one by setting $t=0$. For $0\le c\le m+1$ the density is positive
-on $(-1,1)$ by (2), so the modulus in (3) is strictly less than one.
+on $(-1,1)$ since $\xi_{m-3/2,1}>m+1$ by (2), so the modulus in (3) is strictly less than one.
 Consequently every record still to be treated satisfies
 \[
  X>0,\qquad Y>2(m+1)\sqrt X,\qquad |w|>(m+3/2)^2 . \tag{4}
@@ -215,18 +218,18 @@ In \S4 we prove $|V(t^2+2imt)|\le C_m$ for every $t>0$. We first show this impli
  |V(w)|\le C_m |U(w)| \quad\text{at every record satisfying (4).} \tag{7}
 \]
 On the segment $rw$ with $r_0=4m^2X/Y^2\le r\le1$, we have
-$\rr\sqrt{m^2-rw}\ge m$ by squaring, with equality at $r_0$.
-Hence $|x|^2\le\rr x$, that is, $|x-1/2|\le1/2$. This gives
-$\rr x^2\ge-1/8$ and $|R|\le 2/\sqrt{15}$.
+$r^2Y^2\ge4m^2rX$. Thus $2(\rr\lambda)^2=|m^2-rw|+m^2-rX\ge 2m^2$,
+with equality at $r_0$. Hence $|x|^2\le\rr x$, or $|x-1/2|\le1/2$.
+It follows that $\rr(x^2)\ge2(\rr x)^2-\rr x\ge-1/8$ and $|R|\le 2/\sqrt{15}$.
 For the latter inequality maximize on the boundary where $q=\rr x=|x|^2$ and
 $64|R|^2=(1+3q)(9-5q)\le256/15$.
 
-Thus $\rr L\ge m-29/32$ and $C_m\rr L>|R|$ in every case. At $r_0w$
-the asserted boundary estimate gives $|V|\le C_m\le C_m|U(w)|$.
+Thus $\rr L\ge m-29/32$ and $C_m\rr L>|R|$ in every case. At $r_0w=t^2+2imt$ with $t=\sqrt{r_0 X}$,
+the boundary estimate gives $|V|\le C_m\le C_m|U(w)|$.
 On the segment, (6) implies
 $r\,d|V|/dr\le-(\rr L)|V|+|R|\,|U(w)|$ whenever $V\ne0$.
-The derivative is strictly negative at the proposed upper bound, so it cannot
-be crossed. This proves (7).
+At the proposed bound the derivative is strictly negative, even at $r_0$.
+A first contact from below would require a nonnegative derivative. This proves (7).
 
 \newpage
 \sect{4}{The estimate on the parabola}
@@ -269,7 +272,7 @@ For $0<v<v_0$, we have $v/u<1$ and
 $|\cot(2u)|\le|\cot 2|<1$, so it is again negative.
 
 Consequently the total variation of $h$ is at most $2e^2/\pi$, and integration
-by parts in (3) gives
+by parts for functions of bounded variation in (3) gives
 \[
  |U(t)|\le\frac{2e^2}{\pi t}.
 \]
@@ -355,23 +358,157 @@ Finally, (5), (7) and (10) give
  \ge \rr B-|s|^2\,\frac{|V(w)|}{|U(w)|}
  \ge \rr B-C_m |s|^2>0.
 \]
-This finishes the proof of (1) and of both theorems.\qedhereend
+This proves (1) for all $d\ge4$.\qedhereend
 
 \newpage
-\sect{6}{Ball averages and the auxiliary zero bound}
-\lead{Corollary.}
-Let $d\ge2$. If a continuous function on $\R^d$ agrees at every centre
-with its averages over the solid balls of two distinct fixed positive radii,
-then it is harmonic.
-
+\sect{6}{Dimensions two and three}
 \noindent
-Define $F(x,y)=f(x)$ on $\R^d\times\R^2$. Normalized surface measure on
-$\sph^{d+1}$ projects onto normalized volume on the unit ball in $\R^d$.
-Indeed, writing a uniform direction as a standard Gaussian vector divided by
-its length, the squared length of the first $d$ coordinates has the
-$\mathrm{Beta}(d/2,1)$ distribution and the projected direction is uniform.
-Thus $F$ satisfies the two spherical mean identities in dimension $d+2\ge4$.
-Theorem 1 implies $F$ is harmonic, which gives $\Delta_x f=0$.\qedhereend
+By the product argument in \S2 it remains to prove
+$\rr(zj_{m-1}'(z)/j_{m-1}(z))>0$ when
+\[
+ z=x+iy,\quad x>y\ge0,\quad r=|z|>\xi_{m-1,1},\quad |j_{m-1}(z)|\ge1 .
+\]
+This is (1) for $w=z^2$. Write $g=e^y$.
+
+\lead{Dimension three.}
+Here $j_{1/2}(z)=\sin z/z$ and $r>\pi$. Thus
+$\sinh^2 y=|\sin z|^2-\sin^2 x\ge r^2-1$ and
+$g\ge\sqrt{r^2-1}+r>5$. Since $|\cot z+i|\le2/(g^2-1)$,
+\[
+ \rr(z\cot z-1)\ge y-1-\frac{2r}{g^2-1}
+ \ge y-1-\frac{1}{\sqrt{r^2-1}}>0 .
+\]
+We used $g^2-1=2g\sinh y$, $g>r$ and $\log 5>3/2$.
+
+\lead{Dimension two.}
+Here $j_0=J_0$ and $r>9/4$. Indeed the alternating series at
+$t\in[0,9/4]$ gives $J_0(t)\ge1-u+u^2/4-u^3/36$ with $u=t^2/4$.
+The polynomial decreases to a positive value on $[0,81/64]$.
+
+Use principal roots and write $H(z)=\sqrt{2\pi z}\,J_0(z)$. We have
+\[
+ \begin{aligned}
+ H(z)&=e^{i(z-\pi/4)}a_+(z)+e^{-i(z-\pi/4)}a_-(z),\\
+ a_\pm(z)&=\frac1{\sqrt{\pi}}\int_0^\infty
+ e^{-u}u^{-1/2}\left(1\pm\frac{iu}{2z}\right)^{-1/2}du .
+ \end{aligned} \tag{12}
+\]
+To see this, deform the interval in
+$J_0(z)=\pi^{-1}\int_{-1}^1e^{izv}(1-v^2)^{-1/2}\,dv$
+into the two rays $v=\pm1+iu/z$, going out from $-1$ and back to $1$.
+They lie in the upper half-plane, where the square root continuing the
+positive one is analytic. Arcs of radius $\epsilon$ at the endpoints
+contribute $O(\sqrt\epsilon)$, and the joining segment at $u=T$ contributes
+$O_z(e^{-T})$. On the rays $1-v^2=(\mp2iu/z)(1\pm iu/(2z))$.
+The signs of the roots follow at $u=0^+$ and then by continuity.
+
+For every $u\ge0$, $|1+iu/(2z)|\ge1$ and
+$|1-iu/(2z)|\ge x/r\ge1/\sqrt2$ by minimizing the squared distance.
+Differentiation under the integral and integration along the segment
+from $0$ to $u$ for the difference from one give, using
+$\Gamma(3/2)/\sqrt\pi=1/2$,
+\[
+ |a_+|\le1,\qquad |za_+'|\le\frac1{8r}<\frac1{18},\qquad
+ \max\{|a_--1|,|za_-'|\}\le\frac{2^{3/4}}{8r}<\frac1{10}.
+\]
+Let $F=|H(z)|$. Then $\sqrt{2\pi r}\le F\le11g/10+1/g$, so $g>3$
+since the right side increases for $g\ge1$ and at $3$ is less than
+$\sqrt{27/2}$. Also $F\ge9g/10-1/g$. Hence
+\[
+ \frac1{gF}<\frac19,\qquad \frac gF\le\frac{100}{81},\qquad
+ \frac{2r}{gF}\le\frac{F}{\pi g}\le\frac{11/10+1/9}{\pi}<\frac{109}{270}.
+\]
+Estimating $zH'+izH$ by (12) cancels the growing exponential's phase term.
+It follows that
+\[
+ \rr\frac{zJ_0'}{J_0}
+ \ge y-\frac12-\frac{2r}{gF}-\frac1{18gF}-\frac g{10F}
+ >\frac{13}{12}-\frac12-\frac{109}{270}-\frac1{162}-\frac{10}{81}=\frac1{20}>0,
+\]
+since $\log3=2\operatorname{arctanh}(1/2)>13/12$. This proves Theorem 2.\qedhereend
+
+\newpage
+\sect{7}{From one variable to spherical means}
+\noindent
+We prove Theorem 1. Convolution with a compactly supported smooth approximate
+identity preserves both equations by Fubini. It suffices to treat smooth $f$,
+since locally uniform limits of harmonic functions are harmonic.
+
+\lead{A radial transform.}
+For a smooth even function $h$ on $\R$, let
+\[
+ Th(x)=\int_{\sph^{d-1}}h(x\cdot\omega)\,d\sigma(\omega).
+\]
+This is a bijection onto smooth radial functions. Here are details including
+behaviour at zero. Set $\alpha=(d-1)/2$, $c_d=\Gamma(d/2)/\sqrt\pi$, and
+$I^0=\mathrm{Id}$. For $\beta>0$ put
+\[
+ I^\beta\psi(s)=\frac1{\Gamma(\beta)}
+ \int_0^s (s-u)^{\beta-1}\psi(u)\,du .
+\]
+The beta integral gives the semigroup law and hence injectivity by
+composition up to an integer order and differentiation. Integrating in the
+first coordinate of the sphere yields, for $s>0$,
+\[
+ Th(\sqrt s\,e_1)=c_d\,s^{1/2-\alpha} I^\alpha\psi(s),
+ \qquad \psi(u)=u^{-1/2}h(\sqrt u).
+\]
+This proves injectivity. For a prescribed profile $H(s)$ at radius $\sqrt s$,
+$H$ is smooth up to $0$ by the even Taylor expansion with remainder
+of the restriction to a line. Set $G=c_d^{-1}s^{\alpha-1/2}H(s)$ and
+$k=\lceil\alpha\rceil$. Substitution $u=sv$ (or $I^0=\mathrm{Id}$) gives
+$I^{k-\alpha}G=s^{k-1/2}H_1(s)$ with $H_1$ smooth up to zero.
+Its $k$-th derivative is $\psi=s^{-1/2}H_2(s)$ with $H_2$ smooth.
+All lower derivatives vanish at zero, so $I^k\psi=I^{k-\alpha}G$ and
+$I^\alpha\psi=G$. Thus $h(t)=H_2(t^2)$ gives the prescribed profile.
+
+\lead{Reduction to the line.}
+For any centre $p$ average $f(p+Rx)$ over orthogonal transformations $R$.
+The result $Th(x)$ satisfies both equations, since the means commute with
+rotations and translations. For $\mu_r$ the law of $r\omega_1$, Fubini
+and rotation invariance give $M_r Th=T(\mu_r*h)$. The latter convolution
+is even. Hence $h$ lies in the joint kernel in $C(\R)$ given by
+\[
+ \mu_a*h=\eta h,\qquad \mu_b*h=\theta h .
+\]
+This closed translation-invariant space, in the topology of local uniform
+convergence, is the closed span of the exponential monomials it contains
+by Schwartz's theorem on the line [S]. For $t^\ell e^{i\zeta t}$ to belong,
+comparison of leading coefficients requires
+$j_{m-1}(a\zeta)=\eta$ and $j_{m-1}(b\zeta)=\theta$.
+Theorem 2 forces $\zeta=0$, so $\eta=\theta=1$. In this case
+$\ell\le1$ because for $\ell\ge2$ the coefficient of $t^{\ell-2}$ in
+$\mu_a*t^\ell-t^\ell$ is $\binom{\ell}{2}a^2/d>0$.
+
+It follows that $h$ is zero unless both multipliers are one, and then
+is constant by evenness. Thus $M_r f(p)=f(p)$ at every radius, with
+$f(p)=0$ in the first case. Since $p$ was arbitrary, the mean value
+characterization of harmonicity proves Theorem 1.\qedhereend
+
+\lead{Sharp threshold.}
+Fix any $0<M<1$. Choose $0<\phi<\pi/2$ so small that
+$|j_{m-1}(\xi_{m-1,1} e^{i\phi})|<M$. On this ray $j_{m-1}$ is unbounded.
+Otherwise evenness and conjugation give the same bound on the ray
+of angle $\pi-\phi$. Since $|j_{m-1}(z)|\le e^{|z|}$ by the spherical
+integral, the maximum principle in the intervening sector would give
+boundedness there. Indeed, multiply by $\exp(-\epsilon(-iz)^\gamma)$
+with $1<\gamma<\pi/(\pi-2\phi)$, let the outer radius tend to infinity,
+then let $\epsilon\downarrow0$. This contradicts $j_{m-1}(it)\to\infty$
+as $t\to+\infty$ by the same integral. Thus the modulus takes the value
+$M$ on both sides of the indicated point. The corresponding radii give
+a counterexample with $f(x)=\exp(i e^{i\phi}x_1)$ to any extension of
+Theorem 1 at this level. For $M=0$ use $e^{ix_1}$ and two positive zeros.
+
+\newpage
+\sect{8}{Ball averages and the auxiliary zero bound}
+\lead{Ball averages.}
+Theorem 1 holds with normalized solid-ball means in place of $M_r$.
+Indeed, lift $f$ to $F(x,y)=f(x)$ on $\R^d\times\R^2$. The projection of
+normalized measure on $\sph^{d+1}$ onto the first $d$ coordinates is
+uniform on the unit ball. To see this, normalize a standard Gaussian vector
+to length one. The squared projected length has law $\mathrm{Beta}(d/2,1)$
+and the projected direction is independent and uniform. Thus $F$ satisfies
+the spherical equations and $\Delta F=\Delta_x f$ in the harmonic case.
 
 \lead{Verification of (2).}
 For completeness we give a short check of the first-zero bound for just
@@ -393,8 +530,9 @@ is at most $K^2$. A first zero there is impossible since
 \]
 Indeed $\alpha-\tau=1/(4(\alpha+\tau))\le1/40$ and
 $K=\sqrt{5\alpha+13/2}/(\alpha+5/2)$ decreases in this range.
-Comparison with $\cos(K(t-\tau))$ gives the claim, since the Wronskian
-$v'\cos(K(t-\tau))+Kv\sin(K(t-\tau))$ is nondecreasing up to a first zero.
+Comparison with $\cos(K(t-\tau))$ gives the claim, since
+$v'\cos(K(t-\tau))+Kv\sin(K(t-\tau))$ starts positive and is nondecreasing
+up to a putative first zero, where it would be negative.
 
 For $\alpha=1,3/2,\ldots,19/2$, the interval $[\tau,T]$ has length at most
 $3<\pi$. It can contain at most one zero by Sturm comparison with the sine
@@ -409,7 +547,7 @@ $p\leftarrow -pT^2/(4\ell(\alpha+\ell))$ and $S\leftarrow S+p$.
 The minimum of the 18 rational sums exceeds $1/100$.
 The companion script checks these comparisons. Simplicity of the zeros gives (2).
 
-\sect{7}{References}
+\sect{9}{References}
 {\small
 \refitem{[D1]}{J. Delsarte, Note sur une propri\'et\'e nouvelle des fonctions harmoniques.
 \emph{C. R. Acad. Sci. Paris} \textbf{246} (1958), 1358--1360.}
@@ -419,6 +557,8 @@ The companion script checks these comparisons. Simplicity of the zeros gives (2)
 Tata Institute of Fundamental Research, Bombay, 1961, Part III, \S\S3--4.}
 \refitem{[GHY]}{Y. Guo, X. Hu and J. Yin, \href{https://arxiv.org/abs/2612.11734}{Ray uniqueness for the one-points of the Bessel function $J_0$}.
 Preprint, arXiv:2612.11734 (2026).}
+\refitem{[S]}{L. Schwartz, \href{https://doi.org/10.2307/1969386}{Th\'eorie g\'en\'erale des fonctions moyenne-p\'eriodiques}.
+\emph{Ann. of Math.} (2) \textbf{48} (1947), 857--929.}
 \refitem{[N]}{NIST, \href{https://dlmf.nist.gov/10.21.E15}{Digital Library of Mathematical Functions}, Eq.~10.21.15.}
 }
 \par\smallskip\noindent{\footnotesize\color{muted}

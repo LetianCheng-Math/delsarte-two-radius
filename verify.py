@@ -77,6 +77,20 @@ def constants():
     print("Sections 3-5        transfer, boundary and geometry bounds checked")
 
 
+def low_dimensions():
+    # The cubic on [0, 81/64] is decreasing and positive at the endpoint.
+    t = F(81, 64)
+    check(-1+t/2 < 0 and 1-t+t*t/4-t**3/36 > 0)
+    # Bounds on the differentiated amplitudes in (12).
+    check(2**3 < (F(18, 10))**4)
+    check((F(33, 10)+F(1, 3))**2 < F(27, 2))
+    check((1+F(1, 9))*F(10, 9) == F(100, 81))
+    check((F(11, 10)+F(1, 9))/3 == F(109, 270))
+    check(F(13, 12)-F(1, 2)-F(109, 270)-F(1, 162)-F(10, 81) == F(1, 20))
+    check(F(272, 100)**3 < 25 and 3**2-1 > 4)
+    print("Section 6           low-dimensional inequalities checked")
+
+
 def first_zeros():
     check(F(101, 40)**2 * F(113, 2) / F(25, 2)**2 < F(157, 100)**2)
     sums = []
@@ -90,10 +104,11 @@ def first_zeros():
         check(T*T < 4*16*(a+16))
         sums.append(partial)
     check(len(sums) == 18 and min(sums) > F(1, 100))
-    print("Section 6           all 18 rational lower sums exceed 1/100")
+    print("Section 8           all 18 rational lower sums exceed 1/100")
 
 
 if __name__ == "__main__":
     identities()
     constants()
+    low_dimensions()
     first_zeros()
