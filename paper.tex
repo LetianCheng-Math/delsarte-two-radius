@@ -1,0 +1,426 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathptmx,tgtermes}
+\usepackage[left=26mm,right=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{microtype,xcolor}
+\definecolor{ink}{HTML}{162B3E}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{muted}{HTML}{4A6072}
+\usepackage[colorlinks,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Removing the exceptional ratios in Delsarte's two-radius theorem},
+pdfauthor={Letian Cheng},pdfsubject={Spherical means and ray uniqueness for normalized Bessel functions}}
+\pagestyle{empty}
+\setlength{\parskip}{3.6pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\newcommand{\sect}[2]{\par\medskip\phantomsection\addcontentsline{toc}{section}{#1. #2}%
+ \noindent{\large\bfseries\color{ink}#1\enspace #2}\par\nobreak}
+\newcommand{\lead}[1]{\par\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\refitem}[2]{\par\noindent\hangindent=3.5em\hangafter=1\makebox[3.5em][l]{\color{teal}#1}#2}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\rr}{\operatorname{Re}}
+\newcommand{\ii}{\operatorname{Im}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\qedhereend}{\unskip\nobreak\hfill$\square$}
+\begin{center}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink}Removing the exceptional ratios in\\
+Delsarte's two-radius theorem\par}
+\vspace{6pt}
+{\large Letian Cheng}\qquad{\small\color{muted}17 December 2026}
+\end{center}
+\begin{quotation}\small\noindent
+\textbf{Abstract.} In every Euclidean dimension $d\ge4$ we show that if a continuous
+function agrees at every centre with its spherical averages at two distinct positive
+radii, it is harmonic. The conclusion for solid-ball averages follows in every
+dimension $d\ge2$. The proof gives a stronger statement for the normalized Bessel
+function of order $d/2-1$. On each open ray its modulus can return to one at most
+once, and increases strictly thereafter. The main estimates use a positive integral
+on a parabola and a first-order differential equation for an error term.
+\end{quotation}
+
+\sect{1}{The two-radius problem}
+\noindent
+Let $M_r f(x)$ be the average of $f(x+r\omega)$ over $\omega\in\sph^{d-1}$, with
+surface measure of total mass one. Delsarte's 1958 theorem [D1] and the work of
+Delsarte and Lions [DL] left possible exceptional ratios of the radii.
+Delsarte discusses the existence of such pairs in [D2, Part III, \S4].
+We consider the whole space throughout, with no growth assumption on $f$.
+
+\lead{Theorem 1.}
+Let $d\ge4$ be an integer, $f\in C(\R^d)$ and $a,b>0$ with $a\ne b$.
+If $M_a f=M_b f=f$, then $f$ is harmonic.
+
+\noindent
+Write $m=d/2$ and define the entire functions
+\[
+ U_m(w)=\sum_{k=0}^\infty\frac{(-w/4)^k}{k!\,(m)_k},\qquad
+ j_{m-1}(z)=U_m(z^2)=2^{m-1}\Gamma(m)z^{1-m}J_{m-1}(z),
+\]
+where $(m)_k$ is the rising factorial. For $m\ge2$ with $2m$ an integer we prove
+the following statement. In the proof we abbreviate $U_m$ to $U$.
+
+\lead{Theorem 2.}
+On each open ray from zero, $|U(w)|=1$ holds at most once. If it holds, the
+outward radial derivative of $|U|$ is positive there and at every subsequent point.
+
+\noindent
+Consequently $j_{m-1}(a\zeta)=j_{m-1}(b\zeta)=1$ has no solution $\zeta\ne0$.
+This is precisely the sufficient spectral condition of Delsarte [D2, Part III,
+\S\S3--4, (18)] for smooth functions. For continuous $f$, convolve with a compactly
+supported smooth approximate identity. Both averaging equations persist by Fubini's
+theorem. The smooth convolutions are harmonic, and so is their locally uniform
+limit. This proves Theorem 1 from Theorem 2.
+
+\lead{Scope.}
+For $d=3$ the spherical assertion is due to Delsarte [D2]. For $d=2$ the required
+one-point uniqueness for $J_0$ is the subject of the recent preprint [GHY].
+These results together give the spherical assertion for every $d\ge2$.
+Our proof for $d\ge4$ and the ball result in \S6 are independent of the
+planar preprint.
+
+\lead{Idea of the proof.}
+We study points where the modulus is at least as large as at every earlier
+point on the ray. A spherical integral excludes such points on one side of
+a parabola. On a second parabola the same integral gives a boundary
+estimate for a differential equation. Propagating that estimate to the
+point under consideration determines the sign of the radial derivative.
+
+\newpage
+\sect{2}{Two regions in the squared spectral variable}
+\noindent
+Call a nonzero point $w$ a record if
+\[
+ |U(w)|=\max_{0\le r\le1}|U(rw)|.
+\]
+Since $U(0)=1$, a record has modulus at least one. We prove
+\[
+ \rr\frac{2wU'(w)}{U(w)}>0\qquad\text{at every record.} \tag{1}
+\]
+This suffices. If two distinct points of an open ray have modulus one, a maximum
+on the segment from zero to the second point is attained at an interior record
+with zero radial derivative. This contradicts (1). The unique return, if any,
+is a record by the same maximum argument. Its derivative is positive, so any
+later failure of strict increase would give another interior maximum. Equivalently,
+every subsequent point must itself be a record, hence has positive derivative.
+
+\lead{The product near zero.}
+Let $\xi_{\alpha,k}$ denote the positive zeros of $J_\alpha$ in increasing order.
+We use the classical product [N] and the elementary estimate proved in \S6,
+\[
+ U(w)=\prod_{k\ge1}\left(1-\frac{w}{\xi_{m-1,k}^2}\right),\qquad
+ \xi_{\alpha,1}>\alpha+\tfrac52
+ \quad(2\alpha\in\Z,\ \alpha\ge\tfrac12). \tag{2}
+\]
+If $\rr w\le0$, each factor increases strictly in modulus along the ray, with
+positive radial derivative. We may thus take $X=\rr w>0$ and $Y=\ii w\ge0$ by
+conjugation. Suppose $|w|\le\xi_{m-1,1}^2$. Write $p=X/|w|$ and
+$t_k=|w|/\xi_{m-1,k}^2$. If $p\ge1/2$, every factor has modulus at most one
+and the tail factors have modulus strictly less than one. There is no record.
+If $0<p<1/2$, put $g(t)=\log(1-2pt+t^2)$. On $0<t\le1$,
+\[
+ g''(t)=\frac{2(1-2p^2+2pt-t^2)}{(1-2pt+t^2)^2}>0 .
+\]
+The numerator is positive by concavity and its endpoint values. Thus
+$t g'(t)>g(t)$, and summation gives
+$\rr(2wU'/U)=\sum_k t_k g'(t_k)>\log |U(w)|^2\ge0$
+at a record. Both series converge locally away from the zeros by (2).
+
+\lead{A parabolic bound.}
+For $c\ge0$ and $t>0$, normalized surface measure on $\sph^{2m-1}$ gives
+\[
+ U(t^2+2ict)=\int_{\sph^{2m-1}}\exp\{i(t+ic)\omega_1+ic\omega_2\}\,d\sigma(\omega).
+\]
+Indeed the spherical Fourier transform is $U(\sum z_j^2)$, first for real vectors
+by rotation and integration of the even moments, then for complex vectors by
+analytic continuation. Conditioning on $\omega_1=v$ gives
+\[
+ U(t^2+2ict)=\int_{-1}^1 e^{itv} h_c(v)\,dv,\quad
+ h_c(v)=\frac{\Gamma(m)e^{-cv}(1-v^2)^{m-3/2}}
+ {\sqrt{\pi}\,\Gamma(m-1/2)}\,j_{m-3/2}\big(c\sqrt{1-v^2}\big). \tag{3}
+\]
+The mass is one by setting $t=0$. For $0\le c\le m+1$ the density is positive
+on $(-1,1)$ by (2), so the modulus in (3) is strictly less than one.
+Consequently every record still to be treated satisfies
+\[
+ X>0,\qquad Y>2(m+1)\sqrt X,\qquad |w|>(m+3/2)^2 . \tag{4}
+\]
+
+\newpage
+\sect{3}{A differential equation for the error}
+\noindent
+The remaining argument compares $2wU'$ to a multiple of $U$. A useful
+feature of the error equation is that we can bound its forcing term on a ray
+by the value of $|U|$ at a record. This avoids any prior monotonicity assumption.
+
+In the upper half-plane put
+\[
+ \dd=w\frac{d}{dw},\quad
+ \lambda=\sqrt{m^2-w}\quad(\rr\lambda>0),\quad
+ x=\frac m\lambda,\quad s=1-x,\quad
+ B=\lambda-m+\tfrac12s^2.
+\]
+Define $V$ by
+\[
+ 2\dd U=B U+s^2 V. \tag{5}
+\]
+The leading term $B_0=\lambda-m$ satisfies $B_0^2+2mB_0+w=0$.
+The correction $s^2/2$ keeps the coefficient $R$ in (6) bounded as
+$|\lambda|\to\infty$. At zero, $s=-w/(2m^2)+O(w^2)$ and
+$2\dd U-BU=-w^2/(8m^4(m+1))+O(w^3)$.
+Thus $V$ extends to $V(0)=-1/(2(m+1))$.
+
+\lead{Error identity.}
+The exact linear equation for $V$ is
+\[
+ \dd V+L V=R U,\qquad
+ L=\frac{\lambda+m}{2}-\frac34+\frac{x}{2}+\frac{5x^2}{4},
+ \qquad R=\frac{(1+x)(3-5x)}{8}. \tag{6}
+\]
+Indeed, the power series gives $4\dd^2U+4(m-1)\dd U+wU=0$.
+Substitute (5) and use
+\[
+ \dd\lambda=-\frac{w}{2\lambda},\qquad
+ \dd s=\tfrac12s x(1+x).
+\]
+The coefficient of $V$ after division by $2s^2$ is
+$m-1+B/2+2\dd s/s$, and the remaining identity is
+\[
+ 2\dd B+B^2+2(m-1)B+w=-2s^2R.
+\]
+In particular (6) involves no division by a possibly small $U$.
+
+\lead{Transfer to a record.}
+For the rest of the argument set
+\[
+ C_m=\begin{cases}
+ 7/8 & m=2,\\
+ 3/4 & m=5/2,\\
+ 1/2 & m=3,\ 7/2,\\
+ 3/10 & m\ge4 .
+ \end{cases}
+\]
+In \S4 we prove $|V(t^2+2imt)|\le C_m$ for every $t>0$. We first show this implies
+\[
+ |V(w)|\le C_m |U(w)| \quad\text{at every record satisfying (4).} \tag{7}
+\]
+On the segment $rw$ with $r_0=4m^2X/Y^2\le r\le1$, we have
+$\rr\sqrt{m^2-rw}\ge m$ by squaring, with equality at $r_0$.
+Hence $|x|^2\le\rr x$, that is, $|x-1/2|\le1/2$. This gives
+$\rr x^2\ge-1/8$ and $|R|\le 2/\sqrt{15}$.
+For the latter inequality maximize on the boundary where $q=\rr x=|x|^2$ and
+$64|R|^2=(1+3q)(9-5q)\le256/15$.
+
+Thus $\rr L\ge m-29/32$ and $C_m\rr L>|R|$ in every case. At $r_0w$
+the asserted boundary estimate gives $|V|\le C_m\le C_m|U(w)|$.
+On the segment, (6) implies
+$r\,d|V|/dr\le-(\rr L)|V|+|R|\,|U(w)|$ whenever $V\ne0$.
+The derivative is strictly negative at the proposed upper bound, so it cannot
+be crossed. This proves (7).
+
+\newpage
+\sect{4}{The estimate on the parabola}
+\noindent
+On $w=t^2+2imt$ we have $\lambda=m-it$, $x=m/(m-it)$, and
+$t\,d/dt=2\dd/(1+x)$ on holomorphic functions of $w$. In this section
+$U,V$ denote their restrictions to this curve. Equation (6) becomes
+\[
+ t V'(t)+\left(m-it+\frac{5x-3}{2}\right)V(t)=\frac{3-5x}{4}\,U(t). \tag{8}
+\]
+Since $q=\rr x=|x|^2=m^2/(m^2+t^2)$, the real part of the coefficient on the
+left and the absolute value of the coefficient on the right are respectively
+\[
+ m-\frac32+\frac52q,\qquad
+ \frac{\sqrt{9-5q}}{4}\le\frac34.
+\]
+Also $|U(t)|<1$ for $t>0$ by (3). For $m\ge5/2$ the first quantity multiplied by
+$C_m$ is strictly greater than $3/4$. As $|V(0)|<C_m$, the first-crossing
+argument used in \S3 gives $|V(t)|\le C_m$.
+
+\lead{Dimension four.}
+If $m=2$ and $0<t\le2\sqrt6$, then $q\ge1/7$ and
+$(1/2+5q/2)(7/8)\ge3/4$, so the same argument applies.
+For larger $t$ we use cancellation in (3). Since
+$j_{1/2}(z)=\sin(z)/z$, the density for $c=m=2$ is
+\[
+ h(v)=\frac1\pi e^{-2v}\sin\!\left(2\sqrt{1-v^2}\right),
+ \qquad -1\le v\le1 . \tag{9}
+\]
+It vanishes at the endpoints and increases to a single maximum before decreasing.
+Here are details of this fact. Put $u=\sqrt{1-v^2}$ and
+$v_0=\sqrt{1-\pi^2/16}$. In the interior the logarithmic derivative is
+\[
+ \frac{h'(v)}{h(v)}=-2-\frac{2v}{u}\cot(2u).
+\]
+For $-1<v<-v_0$, both $-v/u$ and $\cot(2u)$ are positive and strictly
+decreasing, and their product decreases from infinity to zero. For
+$-v_0\le v\le0$ and $v_0\le v<1$ the logarithmic derivative is negative.
+For $0<v<v_0$, we have $v/u<1$ and
+$|\cot(2u)|\le|\cot 2|<1$, so it is again negative.
+
+Consequently the total variation of $h$ is at most $2e^2/\pi$, and integration
+by parts in (3) gives
+\[
+ |U(t)|\le\frac{2e^2}{\pi t}.
+\]
+For $t\ge 2\sqrt6$ the function $t/2+10t/(4+t^2)$ is increasing, as its
+derivative is at least $1/2-10/t^2>0$. Hence
+\[
+ \frac78\left(\frac t2+\frac{10t}{4+t^2}\right)
+ \ge \frac{3\sqrt6}{2}>\frac{3e^2}{2\pi}.
+\]
+The strict comparison follows, for instance, from $e<2.72$, $\sqrt6>2.44$
+and $\pi>3.14$. Dividing by $t$ gives
+$(7/8)(1/2+5q/2)>(3/4)|U(t)|$. Equation (8) therefore prevents $|V|$
+from crossing $7/8$ for these $t$ as well. The boundary estimate, and hence
+(7), is proved.
+
+\newpage
+\sect{5}{Positivity at a record}
+\noindent
+Write $\lambda=a-ib$ and $A=a-m$. For a record in (4), $a>m$ and $b>0$.
+By (5) and (7), it is enough to prove $\rr B>C_m |s|^2$. Put
+\[
+ u=|s|^2=\frac{A^2+b^2}{a^2+b^2},\qquad
+ k=\frac{m}{m+2A}.
+\]
+Then $0<u<1$ and
+\[
+ (\ii s)^2=\frac{m^2 b^2}{(a^2+b^2)^2}
+ \le k u(1-u),\qquad
+ \rr B=A+\tfrac12 u-(\ii s)^2 .
+\]
+Here $1-u=m(m+2A)/(a^2+b^2)$. It therefore suffices that
+\[
+ A>(C_m-\tfrac12)u+k u(1-u). \tag{10}
+\]
+We will use the following lower bounds, with the constants from \S3 included
+for convenience.
+\[
+\begin{array}{c|cccc}
+  m & 2 & 5/2 & 3,\ 7/2 & \ge4\\ \hline
+  \rule{0pt}{2.5ex}C_m & 7/8 & 3/4 & 1/2 & 3/10\\
+  \delta_m & 3/7 & 3/8 & 1/4 & 1/6
+\end{array}
+\]
+We claim $A>\delta_m$. Given this, replace $k$ on the right of (10) by its upper bound
+$7/10,10/13,1,1$, respectively. Maximizing the resulting quadratic over
+$0\le u\le1$ gives, in order,
+\[
+ \frac{1849}{4480}<\frac37,\qquad
+ \frac{2809}{8320}<\frac38,\qquad
+ \frac14,\qquad
+ \frac4{25}<\frac16 .
+\]
+The strict lower bounds on $A$ give (10) in all four cases.
+
+\lead{Proof of the table.}
+Set $c=m+1$ and suppose $A\le\delta=\delta_m$. Since $w=m^2-\lambda^2$,
+\[
+ X=b^2-A(2m+A),\qquad Y=2ab .
+\]
+The inequality $Y^2>4c^2 X$ from (4) gives
+\[
+ b^2<\frac{c^2(a^2-m^2)}{c^2-a^2}
+ \le T:=\frac{c^2\delta(2m+\delta)}
+ {(1-\delta)(2m+1+\delta)} . \tag{11}
+\]
+For $m=2,5/2$ we get $T=837/152,\,2107/340$, respectively. In these two cases,
+\[
+ |w|^2=(A^2+b^2)((2m+A)^2+b^2)
+ <(\delta^2+T)((2m+\delta)^2+T)
+ <\begin{cases}143 & m=2,\\223 & m=5/2.\end{cases}
+\]
+Both bounds contradict $|w|^2>(m+3/2)^4$.
+For $m\ge3$, put $r=\delta/(1-\delta)$. Since $0<X<b^2<rc^2$ and $a<c$,
+\[
+ |w|^2=X^2+4a^2b^2<(r^2+4r)c^4 .
+\]
+For $m=3,7/2$ the factor is $13/9<(10/9)^4\le ((m+3/2)/c)^4$.
+For $m\ge4$ it is $21/25<1$. Both contradict (4). This proves $A>\delta_m$.
+
+Finally, (5), (7) and (10) give
+\[
+ \rr\frac{2\dd U(w)}{U(w)}
+ \ge \rr B-|s|^2\,\frac{|V(w)|}{|U(w)|}
+ \ge \rr B-C_m |s|^2>0.
+\]
+This finishes the proof of (1) and of both theorems.\qedhereend
+
+\newpage
+\sect{6}{Ball averages and the auxiliary zero bound}
+\lead{Corollary.}
+Let $d\ge2$. If a continuous function on $\R^d$ agrees at every centre
+with its averages over the solid balls of two distinct fixed positive radii,
+then it is harmonic.
+
+\noindent
+Define $F(x,y)=f(x)$ on $\R^d\times\R^2$. Normalized surface measure on
+$\sph^{d+1}$ projects onto normalized volume on the unit ball in $\R^d$.
+Indeed, writing a uniform direction as a standard Gaussian vector divided by
+its length, the squared length of the first $d$ coordinates has the
+$\mathrm{Beta}(d/2,1)$ distribution and the projected direction is uniform.
+Thus $F$ satisfies the two spherical mean identities in dimension $d+2\ge4$.
+Theorem 1 implies $F$ is harmonic, which gives $\Delta_x f=0$.\qedhereend
+
+\lead{Verification of (2).}
+For completeness we give a short check of the first-zero bound for just
+the orders needed here. Put $\tau=\sqrt{\alpha^2-1/4}$, $T=\alpha+5/2$ and
+$v(t)=\sqrt t\,J_\alpha(t)$. Then
+\[
+ v''+(1-\tau^2/t^2)v=0.
+\]
+The solution starts positive and increasing. It is convex while positive
+on $(0,\tau]$, hence has positive value and derivative at $\tau$ if $\tau>0$.
+For $\alpha=1/2$ use the sine formula directly.
+
+For $\alpha\ge10$, set $K=\sqrt{1-\tau^2/T^2}$. On $[\tau,T]$ the coefficient
+is at most $K^2$. A first zero there is impossible since
+\[
+ (T-\tau)K \le
+ \left(\frac52+\frac1{40}\right)\frac{\sqrt{5\cdot10+13/2}}{10+5/2}
+ <\frac{\pi}{2}.
+\]
+Indeed $\alpha-\tau=1/(4(\alpha+\tau))\le1/40$ and
+$K=\sqrt{5\alpha+13/2}/(\alpha+5/2)$ decreases in this range.
+Comparison with $\cos(K(t-\tau))$ gives the claim, since the Wronskian
+$v'\cos(K(t-\tau))+Kv\sin(K(t-\tau))$ is nondecreasing up to a first zero.
+
+For $\alpha=1,3/2,\ldots,19/2$, the interval $[\tau,T]$ has length at most
+$3<\pi$. It can contain at most one zero by Sturm comparison with the sine
+equation. At the right endpoint a rational lower bound is
+\[
+ j_\alpha(T)\ \ge\ \sum_{\ell=0}^{15}
+ \frac{(-T^2/4)^\ell}{\ell!\,(\alpha+1)_\ell}>0 .
+\]
+The omitted alternating terms decrease in absolute value. To check the last
+inequality, start with $p=S=1$ and for $\ell=1,\ldots,15$ set
+$p\leftarrow -pT^2/(4\ell(\alpha+\ell))$ and $S\leftarrow S+p$.
+The minimum of the 18 rational sums exceeds $1/100$.
+The companion script checks these comparisons. Simplicity of the zeros gives (2).
+
+\sect{7}{References}
+{\small
+\refitem{[D1]}{J. Delsarte, Note sur une propri\'et\'e nouvelle des fonctions harmoniques.
+\emph{C. R. Acad. Sci. Paris} \textbf{246} (1958), 1358--1360.}
+\refitem{[DL]}{J. Delsarte and J.-L. Lions, \href{https://doi.org/10.1007/BF02565907}{Moyennes g\'en\'eralis\'ees}.
+\emph{Comment. Math. Helv.} \textbf{33} (1959), 59--69.}
+\refitem{[D2]}{J. Delsarte, \href{https://mathweb.tifr.res.in/Documents/Publications/Lectures/tifr22.pdf}{Lectures on Topics in Mean Periodic Functions and the Two-Radius Theorem}.
+Tata Institute of Fundamental Research, Bombay, 1961, Part III, \S\S3--4.}
+\refitem{[GHY]}{Y. Guo, X. Hu and J. Yin, \href{https://arxiv.org/abs/2612.11734}{Ray uniqueness for the one-points of the Bessel function $J_0$}.
+Preprint, arXiv:2612.11734 (2026).}
+\refitem{[N]}{NIST, \href{https://dlmf.nist.gov/10.21.E15}{Digital Library of Mathematical Functions}, Eq.~10.21.15.}
+}
+\par\smallskip\noindent{\footnotesize\color{muted}
+\textbf{Draft status.} The argument awaits independent review. No priority claim is made.}
+\end{document}
